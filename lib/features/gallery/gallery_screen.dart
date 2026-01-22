@@ -1,4 +1,4 @@
-import 'dart:io';
+
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -59,8 +59,9 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
 
       if (pickedFile == null) return;
 
-      final file = File(pickedFile.path);
-      final success = await ref.read(photosProvider.notifier).uploadPhoto(file);
+
+
+      final success = await ref.read(photosProvider.notifier).uploadPhoto(pickedFile);
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

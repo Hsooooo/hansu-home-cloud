@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pocketbase/pocketbase.dart';
@@ -194,11 +194,12 @@ class PhotosNotifier extends StateNotifier<PhotosState> {
   }
 
   /// Upload a new photo
-  Future<bool> uploadPhoto(File imageFile) async {
+  Future<bool> uploadPhoto(XFile file) async {
     state = state.copyWith(isLoading: true, error: null);
 
     try {
-      final photo = await _pbService.uploadPhoto(imageFile);
+      final bytes = await file.readAsBytes();
+      final photo = await _pbService.uploadPhoto(bytes, file.name);
       state = state.copyWith(
         photos: [photo, ...state.photos],
         isLoading: false,

@@ -1,15 +1,14 @@
-import 'dart:io';
+
 
 import 'package:exif/exif.dart';
 import 'package:flutter/foundation.dart';
 
 /// Service for extracting EXIF metadata from images
 class ExifService {
-  /// Extract metadata from an image file
+  /// Extract metadata from image bytes
   /// Returns a map with 'takenAt', 'latitude', 'longitude' keys
-  Future<Map<String, dynamic>> extractMetadata(File imageFile) async {
+  Future<Map<String, dynamic>> extractMetadata(List<int> bytes) async {
     try {
-      final bytes = await imageFile.readAsBytes();
       // readExifFromBytes is async, so we need to await it before passing to compute
       final data = await readExifFromBytes(bytes);
       return _parseExifData(data);

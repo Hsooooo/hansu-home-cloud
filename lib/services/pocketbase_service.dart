@@ -1,4 +1,4 @@
-import 'dart:io';
+
 import 'package:http/http.dart' as http;
 import 'package:pocketbase/pocketbase.dart';
 
@@ -51,13 +51,9 @@ class PocketBaseService {
   }
 
   /// Upload a photo with metadata extraction
-  Future<Photo> uploadPhoto(File imageFile) async {
+  Future<Photo> uploadPhoto(List<int> bytes, String fileName) async {
     // Extract EXIF metadata
-    final metadata = await _exifService.extractMetadata(imageFile);
-
-    // Prepare the file for upload
-    final fileName = imageFile.path.split('/').last;
-    final bytes = await imageFile.readAsBytes();
+    final metadata = await _exifService.extractMetadata(bytes);
 
     final files = [
       http.MultipartFile.fromBytes(
